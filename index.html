@@ -8,166 +8,157 @@
 
 <style>
 :root {
-  --bg: #eeb6ce;
-  --card: #ffffff;
-  --text: #593b4b;
-  --accent: #ff82b2;
-  --soft: #ffd6e7;
-  --dots: #ffd9e9;
+  --bg:#eeb6ce;
+  --card:#fff5fa;
+  --text:#593b4b;
+  --accent:#ff82b2;
+  --soft:#ffd6e7;
+  --dots:#ffd9e9;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  background-color: var(--bg);
-  background-image: radial-gradient(
-    circle,
-    var(--dots) 0,
-    var(--dots) 9px,
-    transparent 10px
-  );
-  background-size: 65px 65px;
-  animation: polkaDrift 8s linear infinite;
-  color: var(--text);
-  font-family: "Trebuchet MS", sans-serif;
+  margin:0;
+  min-height:100vh;
+  background-color:var(--bg);
+  background-image:radial-gradient(circle,var(--dots) 0,var(--dots) 9px,transparent 10px);
+  background-size:65px 65px;
+  animation:polkaDrift 8s linear infinite;
+  color:var(--text);
+  font-family:"Trebuchet MS",sans-serif;
 }
 
 @keyframes polkaDrift {
-  from { background-position: 0 0; }
-  to { background-position: 130px 0; }
+  from { background-position:0 0; }
+  to { background-position:130px 0; }
 }
 
 body.dark {
-  --bg: #211b29;
-  --card: #33283d;
-  --text: #f8e9f2;
-  --accent: #d98bbd;
-  --soft: #49364e;
-  --dots: #49364e;
+  --bg:#211b29;
+  --card:#33283d;
+  --text:#f8e9f2;
+  --accent:#d98bbd;
+  --soft:#49364e;
+  --dots:#49364e;
 }
 
-body.pastel {
-  --bg: #d9efff;
-  --card: #ffffff;
-  --text: #435b72;
-  --accent: #9bc9ed;
-  --soft: #d9efff;
-  --dots: #eff9ff;
+body.blue {
+  --bg:#d9efff;
+  --card:#f5fbff;
+  --text:#435b72;
+  --accent:#9bc9ed;
+  --soft:#d9efff;
+  --dots:#eff9ff;
 }
 
 header {
-  text-align: center;
-  padding: 35px 15px;
-  background: var(--soft);
+  text-align:center;
+  padding:35px 15px;
+  background:var(--card);
+  border-bottom:4px solid var(--accent);
 }
 
 header h1 {
-  font-size: 36px;
-  margin: 0;
+  margin:0;
+  font-size:clamp(25px,5vw,42px);
 }
 
+header p { margin-bottom:0; }
+
 nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 15px;
-  background: var(--card);
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  padding:15px;
 }
 
 button {
-  border: none;
-  border-radius: 12px;
-  padding: 10px 16px;
-  background: var(--accent);
-  color: white;
-  cursor: pointer;
-  margin: 4px;
-  transition: 0.2s;
+  border:none;
+  background:var(--accent);
+  color:white;
+  padding:11px 17px;
+  border-radius:20px;
+  cursor:pointer;
+  font-weight:bold;
+  font-size:14px;
+  transition:transform .2s;
 }
 
-button:hover {
-  transform: scale(1.04);
+button:hover { transform:scale(1.06); }
+
+main {
+  max-width:1050px;
+  margin:auto;
+  padding:15px;
 }
 
 section {
-  max-width: 1000px;
-  margin: 35px auto;
-  padding: 20px;
+  background:var(--card);
+  padding:22px;
+  margin:20px 0;
+  border-radius:20px;
+  box-shadow:0 5px 15px #00000012;
 }
 
-.card {
-  background: var(--card);
-  padding: 20px;
-  border-radius: 18px;
-  margin-bottom: 18px;
-  box-shadow: 0 4px 12px #00000012;
-}
+h2 { color:var(--accent); }
 
 .characters {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 18px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:18px;
 }
 
 .character {
-  text-align: center;
-  cursor: pointer;
+  text-align:center;
+  padding:15px;
+  border-radius:17px;
+  background:var(--soft);
 }
 
 .character img {
-  width: 100%;
-  height: 240px;
-  object-fit: contain;
-  border-radius: 12px;
-  background: var(--soft);
+  width:100%;
+  height:240px;
+  object-fit:contain;
+  border-radius:12px;
+  background:#ffffff66;
 }
 
-textarea, input {
-  width: 100%;
-  padding: 12px;
-  border: 2px solid var(--soft);
-  border-radius: 10px;
-  background: var(--bg);
-  color: var(--text);
-  margin: 7px 0;
-  font: inherit;
+.character h3 { margin-bottom:5px; }
+
+.character p { min-height:38px; }
+
+#dialogue {
+  text-align:center;
+  font-size:17px;
+  padding:15px;
+  min-height:60px;
+}
+
+textarea, input, select {
+  width:100%;
+  padding:12px;
+  border:2px solid var(--accent);
+  border-radius:12px;
+  margin:8px 0;
+  background:var(--card);
+  color:var(--text);
+  font-family:inherit;
 }
 
 .poem {
-  padding: 14px;
-  background: var(--soft);
-  border-radius: 12px;
-  margin: 10px 0;
-  white-space: pre-wrap;
-}
-
-audio {
-  width: 100%;
-  margin-top: 15px;
+  background:var(--soft);
+  border-radius:12px;
+  padding:12px;
+  margin:10px 0;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
 }
 
 footer {
-  text-align: center;
-  padding: 25px;
-  background: var(--soft);
-}
-
-.hidden {
-  display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body {
-    animation: none;
-  }
+  text-align:center;
+  padding:25px;
 }
 </style>
 </head>
@@ -175,224 +166,172 @@ footer {
 <body>
 
 <header>
-  <h1>♡ Doki Doki Literature Club! ♡</h1>
+  <h1>🌸 Doki Doki Literature Club! 🌸</h1>
   <p>Welcome to the Literature Club!</p>
-  <p>A place for poems, friends, and literature.</p>
 </header>
 
 <nav>
-  <button onclick="goTo('home')">Home</button>
-  <button onclick="goTo('characters')">Characters</button>
-  <button onclick="goTo('poems')">Poem Creator</button>
-  <button onclick="goTo('music')">Music</button>
-  <button onclick="goTo('settings')">Themes</button>
+  <button onclick="showSection('club')">Club Members</button>
+  <button onclick="showSection('poems')">Poem Creator</button>
+  <button onclick="showSection('music')">Music</button>
+  <button onclick="changeTheme()">Change Theme</button>
+  <button onclick="secret()">???</button>
 </nav>
 
-<section id="home">
-  <div class="card">
-    <h2>Welcome, Literature Club Member!</h2>
-    <p>Spend some time with the club members, write a poem, and explore the website.</p>
-    <button onclick="surprise()">Surprise me!</button>
-    <p id="surpriseText"></p>
-  </div>
+<main>
 
-  <div class="card">
-    <h2>♡ Today's Club Message ♡</h2>
-    <p id="dailyMessage">Loading today's message...</p>
-    <small id="messageDate"></small>
-  </div>
-</section>
-
-<section id="characters">
-  <h2>♡ Meet the Club Members ♡</h2>
-
+<section id="club">
+  <h2>💕 Meet the Club Members</h2>
   <div class="characters">
-    <div class="card character" onclick="talk('Monika')">
-      <img src="https://www.nicepng.com/png/detail/134-1347618_view-fullsize-monika-image-ddlc-monika-after-story.png" alt="Monika">
+
+    <div class="character">
+      <img src="images/monika.png" alt="Monika"
+      onerror="this.alt='Monika portrait missing';this.style.opacity='.3'">
       <h3>Monika</h3>
-      <p>Club President</p>
-      <button onclick="setFavorite('Monika'); event.stopPropagation()">Favorite</button>
+      <p>The club president!</p>
+      <button onclick="talk('monika')">Talk to Monika</button>
     </div>
 
-    <div class="card character" onclick="talk('Sayori')">
-      <img src="https://www.nicepng.com/png/detail/957-9579718_dokidokiliteratureclub-yuri-sayori-natsuki-monika-doki-doki-literature.png" alt="Sayori">
+    <div class="character">
+      <img src="images/sayori.png" alt="Sayori"
+      onerror="this.alt='Sayori portrait missing';this.style.opacity='.3'">
       <h3>Sayori</h3>
-      <p>Vice President</p>
-      <button onclick="setFavorite('Sayori'); event.stopPropagation()">Favorite</button>
+      <p>Your cheerful childhood friend!</p>
+      <button onclick="talk('sayori')">Talk to Sayori</button>
     </div>
 
-    <div class="card character" onclick="talk('Yuri')">
-      <img src="https://www.nicepng.com/png/detail/134-1348425_yuri-ddlc-sprite-download-sayori-ddlc-sprites.png" alt="Yuri">
+    <div class="character">
+      <img src="images/yuri.png" alt="Yuri"
+      onerror="this.alt='Yuri portrait missing';this.style.opacity='.3'">
       <h3>Yuri</h3>
-      <p>Literature Club Member</p>
-      <button onclick="setFavorite('Yuri'); event.stopPropagation()">Favorite</button>
+      <p>The quiet book lover.</p>
+      <button onclick="talk('yuri')">Talk to Yuri</button>
     </div>
 
-    <div class="card character" onclick="talk('Natsuki')">
-      <img src="https://www.nicepng.com/png/detail/957-9579718_dokidokiliteratureclub-yuri-sayori-natsuki-monika-doki-doki-literature.png" alt="Natsuki">
+    <div class="character">
+      <img src="images/natsuki.png" alt="Natsuki"
+      onerror="this.alt='Natsuki portrait missing';this.style.opacity='.3'">
       <h3>Natsuki</h3>
-      <p>Manga Enthusiast</p>
-      <button onclick="setFavorite('Natsuki'); event.stopPropagation()">Favorite</button>
+      <p>The manga and baking enthusiast!</p>
+      <button onclick="talk('natsuki')">Talk to Natsuki</button>
     </div>
+
   </div>
 
-  <div class="card">
-    <h3>Character Dialogue</h3>
-    <p id="dialogue">Click a character to hear what they have to say!</p>
-  </div>
-
-  <div class="card">
-    <h3>Your Favorite Character</h3>
-    <p id="favoriteDisplay">You haven't picked a favorite yet!</p>
-  </div>
-</section>
-
-<section id="poems">
-  <h2>♡ Poem Creator ♡</h2>
-
-  <div class="card">
-    <input id="poemTitle" placeholder="Give your poem a title...">
-    <textarea id="poemText" rows="7" placeholder="Write your poem here..."></textarea>
-    <button onclick="savePoem()">Save Poem</button>
-    <button onclick="clearPoem()">Clear</button>
-  </div>
-
-  <div class="card">
-    <h3>Your Saved Poems</h3>
-    <div id="poemList"></div>
-  </div>
-</section>
-
-<section id="music">
-  <h2>♡ Music Player ♡</h2>
-
-  <div class="card">
-    <p>Choose an audio file from your computer:</p>
-    <input type="file" id="musicFile" accept="audio/*">
-    <audio id="audioPlayer" controls></audio>
-    <p>Select a music file stored on your computer to play it here.</p>
-  </div>
-</section>
-
-<section id="settings">
-  <h2>♡ Customize Your Website ♡</h2>
-
-  <div class="card">
-    <h3>Choose a Theme</h3>
-    <button onclick="setTheme('')">Pink</button>
-    <button onclick="setTheme('dark')">Dark</button>
-    <button onclick="setTheme('pastel')">Pastel Blue</button>
-  </div>
+  <div id="dialogue">Choose a club member to talk to! 💗</div>
 </section>
 
 <section>
-  <div class="card">
-    <h2>♡ Secret Area ♡</h2>
-    <p>Something is hidden here...</p>
-    <button onclick="revealSecret()">Open Secret</button>
-    <p id="secret" class="hidden">Just Monika. ♡</p>
-  </div>
+  <h2>📖 Daily Club Message</h2>
+  <h3 id="messageDate"></h3>
+  <p id="dailyMessage"></p>
 </section>
 
+<section>
+  <h2>⭐ Choose Your Favorite</h2>
+  <select id="favorite" onchange="saveFavorite()">
+    <option value="">Choose a character...</option>
+    <option>Monika</option>
+    <option>Sayori</option>
+    <option>Yuri</option>
+    <option>Natsuki</option>
+  </select>
+  <p id="favoriteStatus"></p>
+</section>
+
+<section id="poems">
+  <h2>✍️ Write a Poem</h2>
+  <input id="poemTitle" placeholder="Poem title...">
+  <textarea id="poemText" rows="6" placeholder="Write your poem here..."></textarea>
+  <button onclick="savePoem()">Save Poem</button>
+  <div id="poemList"></div>
+</section>
+
+<section id="music">
+  <h2>🎵 Literature Club Music Player</h2>
+  <p>Choose an audio file from your device.</p>
+  <input type="file" id="musicFile" accept="audio/*">
+  <audio id="audioPlayer" controls style="width:100%;margin-top:12px"></audio>
+</section>
+
+</main>
+
 <footer>
-  <p>♡ Doki Doki Literature Club Fan Website ♡</p>
-  <p>Made with love for the Literature Club.</p>
+  Made with 💗 for the Literature Club.
+  <p>Unofficial fan-made project.</p>
 </footer>
 
 <script>
-function goTo(id) {
-  document.getElementById(id).scrollIntoView({behavior: "smooth"});
+const dialogue = {
+  monika: [
+    "Welcome to the Literature Club!",
+    "Writing poetry can be a wonderful way to express yourself.",
+    "I'm glad you're here today!"
+  ],
+  sayori: [
+    "Hehe! I'm happy you're here!",
+    "Let's make today a happy day!",
+    "Don't forget to smile!"
+  ],
+  yuri: [
+    "Would you like to discuss a book?",
+    "I find literature quite fascinating.",
+    "I hope you enjoy your time here."
+  ],
+  natsuki: [
+    "What? You came to see me?",
+    "I made some cupcakes!",
+    "It's not like I was waiting for you or anything!"
+  ]
+};
+
+function talk(name) {
+  const lines = dialogue[name];
+  const line = lines[Math.floor(Math.random() * lines.length)];
+  document.getElementById("dialogue").textContent = line;
 }
 
-/* DAILY CLUB MESSAGE */
 const dailyMessages = [
-  "Monika: A new day means a new page. What will you write today?",
-  "Sayori: I hope something small makes you smile today!",
-  "Yuri: Take a quiet moment for yourself and enjoy a good book.",
-  "Natsuki: Don't forget to appreciate the little things. Hmph!",
-  "Monika: Your words matter, even when they're just a few lines.",
-  "Sayori: You're an important part of this club!",
-  "Yuri: Sometimes the simplest poems carry the deepest meaning.",
-  "Natsuki: A little creativity can make an ordinary day better!",
-  "Monika: Keep learning, keep creating, and keep being yourself.",
-  "Sayori: Sending you a pocket-sized bit of sunshine today!",
-  "Yuri: Let your imagination wander somewhere wonderful.",
-  "Natsuki: Go make something you're proud of today!"
+  "Monika: Remember to write something today!",
+  "Sayori: I hope you have a wonderful day!",
+  "Yuri: A good book can take you anywhere.",
+  "Natsuki: Don't forget to enjoy something sweet!",
+  "Monika: Every poem starts with one word.",
+  "Sayori: The club is better with you here!",
+  "Yuri: Take your time and enjoy the little things.",
+  "Natsuki: Maybe today is a good day for cupcakes.",
+  "Monika: Creativity is something worth sharing.",
+  "Sayori: Let's make today special!",
+  "Yuri: There is always another story to discover.",
+  "Natsuki: Hmph. You're doing pretty good!"
 ];
 
 function showDailyMessage() {
   const now = new Date();
-
-  // Calculate the current calendar day.
-  const dayNumber = Math.floor(
-    new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
+  const day = Math.floor(
+    new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime()
     / 86400000
   );
-
-  // Pick one message for this date.
-  const index = dayNumber % dailyMessages.length;
-
   document.getElementById("dailyMessage").textContent =
-    dailyMessages[index];
-
+    dailyMessages[day % dailyMessages.length];
   document.getElementById("messageDate").textContent =
-    "Club message for " + now.toLocaleDateString();
+    now.toLocaleDateString();
 }
 
-function surprise() {
-  const messages = [
-    "Monika says: You're doing great!",
-    "Sayori says: Don't forget to smile!",
-    "Yuri says: Have you read anything interesting lately?",
-    "Natsuki says: Hmph! You better appreciate my poems!"
-  ];
-
-  document.getElementById("surpriseText").textContent =
-    messages[Math.floor(Math.random() * messages.length)];
+function saveFavorite() {
+  const favorite = document.getElementById("favorite").value;
+  localStorage.setItem("favoriteCharacter",favorite);
+  document.getElementById("favoriteStatus").textContent =
+    favorite ? "Your favorite is " + favorite + "! 💗" : "";
 }
 
-const dialogue = {
-  Monika: [
-    "I'm Monika! It's wonderful to meet you.",
-    "Writing poetry can be a beautiful way to express yourself.",
-    "Remember, you're always welcome here."
-  ],
-  Sayori: [
-    "Ehehe! I'm happy you're here!",
-    "Let's make today a wonderful day!",
-    "The Literature Club is better with you!"
-  ],
-  Yuri: [
-    "I hope you find something wonderful to read.",
-    "There's something special about a good book.",
-    "Would you like to discuss literature sometime?"
-  ],
-  Natsuki: [
-    "What? You're here to read my poems?",
-    "Don't judge a book by its cover!",
-    "Manga counts as literature too!"
-  ]
-};
-
-function talk(character) {
-  const lines = dialogue[character];
-  const random = Math.floor(Math.random() * lines.length);
-
-  document.getElementById("dialogue").textContent =
-    character + ": " + lines[random];
-}
-
-function setFavorite(name) {
-  localStorage.setItem("favoriteCharacter", name);
-  showFavorite();
-}
-
-function showFavorite() {
+function loadFavorite() {
   const favorite = localStorage.getItem("favoriteCharacter");
-
-  document.getElementById("favoriteDisplay").textContent =
-    favorite ? "Your favorite character is " + favorite + "!" :
-    "You haven't picked a favorite yet!";
+  if (favorite) {
+    document.getElementById("favorite").value = favorite;
+    document.getElementById("favoriteStatus").textContent =
+      "Your favorite is " + favorite + "! 💗";
+  }
 }
 
 function savePoem() {
@@ -400,83 +339,79 @@ function savePoem() {
   const content = document.getElementById("poemText").value.trim();
 
   if (!title || !content) {
-    alert("Please give your poem a title and write something first!");
+    alert("Please add a title and poem first!");
     return;
   }
 
   const poems = JSON.parse(localStorage.getItem("poems") || "[]");
-  poems.push({title: title, content: content});
-
-  localStorage.setItem("poems", JSON.stringify(poems));
+  poems.push({title,content});
+  localStorage.setItem("poems",JSON.stringify(poems));
 
   document.getElementById("poemTitle").value = "";
   document.getElementById("poemText").value = "";
-
   displayPoems();
 }
 
 function displayPoems() {
   const poems = JSON.parse(localStorage.getItem("poems") || "[]");
   const list = document.getElementById("poemList");
-
   list.innerHTML = "";
 
-  poems.forEach((poem, index) => {
+  poems.forEach((poem,index) => {
     const card = document.createElement("div");
     card.className = "poem";
 
-    const title = document.createElement("h4");
-    title.textContent = poem.title;
+    const heading = document.createElement("h3");
+    heading.textContent = poem.title;
 
-    const content = document.createElement("p");
-    content.textContent = poem.content;
+    const text = document.createElement("p");
+    text.textContent = poem.content;
 
     const remove = document.createElement("button");
-    remove.textContent = "Delete Poem";
-    remove.onclick = () => deletePoem(index);
+    remove.textContent = "Delete";
+    remove.onclick = () => {
+      const updated = JSON.parse(localStorage.getItem("poems") || "[]");
+      updated.splice(index,1);
+      localStorage.setItem("poems",JSON.stringify(updated));
+      displayPoems();
+    };
 
-    card.append(title, content, remove);
+    card.append(heading,text,remove);
     list.appendChild(card);
   });
 }
 
-function deletePoem(index) {
-  const poems = JSON.parse(localStorage.getItem("poems") || "[]");
-  poems.splice(index, 1);
+let theme = 0;
 
-  localStorage.setItem("poems", JSON.stringify(poems));
-  displayPoems();
+function changeTheme() {
+  document.body.classList.remove("dark","blue");
+  theme = (theme + 1) % 3;
+
+  if (theme === 1) document.body.classList.add("dark");
+  if (theme === 2) document.body.classList.add("blue");
 }
 
-function clearPoem() {
-  document.getElementById("poemTitle").value = "";
-  document.getElementById("poemText").value = "";
+function secret() {
+  alert("Just Monika. 💚");
 }
 
-function setTheme(theme) {
-  document.body.className = theme;
-  localStorage.setItem("theme", theme);
+function showSection(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior:"smooth"
+  });
 }
 
-function revealSecret() {
-  document.getElementById("secret").classList.toggle("hidden");
-}
-
-document.getElementById("musicFile").addEventListener("change", function() {
+document.getElementById("musicFile").addEventListener("change",function() {
   const file = this.files[0];
-
   if (file) {
-    document.getElementById("audioPlayer").src =
-      URL.createObjectURL(file);
+    const url = URL.createObjectURL(file);
+    document.getElementById("audioPlayer").src = url;
   }
 });
 
-window.onload = function() {
-  setTheme(localStorage.getItem("theme") || "");
-  showFavorite();
-  displayPoems();
-  showDailyMessage();
-};
+showDailyMessage();
+loadFavorite();
+displayPoems();
 </script>
 
 </body>
