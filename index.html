@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doki Doki Literature Club!</title>
+
+<style>
+:root {
+  --bg: #eeb6ce;
+  --card: #ffffff;
+  --text: #593b4b;
+  --accent: #ff82b2;
+  --soft: #ffd6e7;
+  --dots: #ffd9e9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image: radial-gradient(
+    circle,
+    var(--dots) 0,
+    var(--dots) 9px,
+    transparent 10px
+  );
+  background-size: 65px 65px;
+  animation: polkaDrift 8s linear infinite;
+  color: var(--text);
+  font-family: "Trebuchet MS", sans-serif;
+}
+
+@keyframes polkaDrift {
+  from { background-position: 0 0; }
+  to { background-position: 130px 0; }
+}
+
+body.dark {
+  --bg: #211b29;
+  --card: #33283d;
+  --text: #f8e9f2;
+  --accent: #d98bbd;
+  --soft: #49364e;
+  --dots: #49364e;
+}
+
+body.pastel {
+  --bg: #d9efff;
+  --card: #ffffff;
+  --text: #435b72;
+  --accent: #9bc9ed;
+  --soft: #d9efff;
+  --dots: #eff9ff;
+}
+
+header {
+  text-align: center;
+  padding: 35px 15px;
+  background: var(--soft);
+}
+
+header h1 {
+  font-size: 36px;
+  margin: 0;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px;
+  background: var(--card);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  margin: 4px;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: scale(1.04);
+}
+
+section {
+  max-width: 1000px;
+  margin: 35px auto;
+  padding: 20px;
+}
+
+.card {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 12px #00000012;
+}
+
+.characters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px;
+}
+
+.character {
+  text-align: center;
+  cursor: pointer;
+}
+
+.character img {
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: var(--soft);
+}
+
+textarea, input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--soft);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  margin: 7px 0;
+  font: inherit;
+}
+
+.poem {
+  padding: 14px;
+  background: var(--soft);
+  border-radius: 12px;
+  margin: 10px 0;
+  white-space: pre-wrap;
+}
+
+audio {
+  width: 100%;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: var(--soft);
+}
+
+.hidden {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>♡ Doki Doki Literature Club! ♡</h1>
+  <p>Welcome to the Literature Club!</p>
+  <p>A place for poems, friends, and literature.</p>
+</header>
+
+<nav>
+  <button onclick="goTo('home')">Home</button>
+  <button onclick="goTo('characters')">Characters</button>
+  <button onclick="goTo('poems')">Poem Creator</button>
+  <button onclick="goTo('music')">Music</button>
+  <button onclick="goTo('settings')">Themes</button>
+</nav>
+
+<section id="home">
+  <div class="card">
+    <h2>Welcome, Literature Club Member!</h2>
+    <p>Spend some time with the club members, write a poem, and explore the website.</p>
+    <button onclick="surprise()">Surprise me!</button>
+    <p id="surpriseText"></p>
+  </div>
+
+  <div class="card">
+    <h2>♡ Today's Club Message ♡</h2>
+    <p id="dailyMessage">Loading today's message...</p>
+    <small id="messageDate"></small>
+  </div>
+</section>
+
+<section id="characters">
+  <h2>♡ Meet the Club Members ♡</h2>
+
+  <div class="characters">
+    <div class="card character" onclick="talk('Monika')">
+      <img src="https://www.nicepng.com/png/detail/134-1347618_view-fullsize-monika-image-ddlc-monika-after-story.png" alt="Monika">
+      <h3>Monika</h3>
+      <p>Club President</p>
+      <button onclick="setFavorite('Monika'); event.stopPropagation()">Favorite</button>
+    </div>
+
+    <div class="card character" onclick="talk('Sayori')">
+      <img src="https://www.nicepng.com/png/detail/957-9579718_dokidokiliteratureclub-yuri-sayori-natsuki-monika-doki-doki-literature.png" alt="Sayori">
+      <h3>Sayori</h3>
+      <p>Vice President</p>
+      <button onclick="setFavorite('Sayori'); event.stopPropagation()">Favorite</button>
+    </div>
+
+    <div class="card character" onclick="talk('Yuri')">
+      <img src="https://www.nicepng.com/png/detail/134-1348425_yuri-ddlc-sprite-download-sayori-ddlc-sprites.png" alt="Yuri">
+      <h3>Yuri</h3>
+      <p>Literature Club Member</p>
+      <button onclick="setFavorite('Yuri'); event.stopPropagation()">Favorite</button>
+    </div>
+
+    <div class="card character" onclick="talk('Natsuki')">
+      <img src="https://www.nicepng.com/png/detail/957-9579718_dokidokiliteratureclub-yuri-sayori-natsuki-monika-doki-doki-literature.png" alt="Natsuki">
+      <h3>Natsuki</h3>
+      <p>Manga Enthusiast</p>
+      <button onclick="setFavorite('Natsuki'); event.stopPropagation()">Favorite</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Character Dialogue</h3>
+    <p id="dialogue">Click a character to hear what they have to say!</p>
+  </div>
+
+  <div class="card">
+    <h3>Your Favorite Character</h3>
+    <p id="favoriteDisplay">You haven't picked a favorite yet!</p>
+  </div>
+</section>
+
+<section id="poems">
+  <h2>♡ Poem Creator ♡</h2>
+
+  <div class="card">
+    <input id="poemTitle" placeholder="Give your poem a title...">
+    <textarea id="poemText" rows="7" placeholder="Write your poem here..."></textarea>
+    <button onclick="savePoem()">Save Poem</button>
+    <button onclick="clearPoem()">Clear</button>
+  </div>
+
+  <div class="card">
+    <h3>Your Saved Poems</h3>
+    <div id="poemList"></div>
+  </div>
+</section>
+
+<section id="music">
+  <h2>♡ Music Player ♡</h2>
+
+  <div class="card">
+    <p>Choose an audio file from your computer:</p>
+    <input type="file" id="musicFile" accept="audio/*">
+    <audio id="audioPlayer" controls></audio>
+    <p>Select a music file stored on your computer to play it here.</p>
+  </div>
+</section>
+
+<section id="settings">
+  <h2>♡ Customize Your Website ♡</h2>
+
+  <div class="card">
+    <h3>Choose a Theme</h3>
+    <button onclick="setTheme('')">Pink</button>
+    <button onclick="setTheme('dark')">Dark</button>
+    <button onclick="setTheme('pastel')">Pastel Blue</button>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>♡ Secret Area ♡</h2>
+    <p>Something is hidden here...</p>
+    <button onclick="revealSecret()">Open Secret</button>
+    <p id="secret" class="hidden">Just Monika. ♡</p>
+  </div>
+</section>
+
+<footer>
+  <p>♡ Doki Doki Literature Club Fan Website ♡</p>
+  <p>Made with love for the Literature Club.</p>
+</footer>
+
+<script>
+function goTo(id) {
+  document.getElementById(id).scrollIntoView({behavior: "smooth"});
+}
+
+/* DAILY CLUB MESSAGE */
+const dailyMessages = [
+  "Monika: A new day means a new page. What will you write today?",
+  "Sayori: I hope something small makes you smile today!",
+  "Yuri: Take a quiet moment for yourself and enjoy a good book.",
+  "Natsuki: Don't forget to appreciate the little things. Hmph!",
+  "Monika: Your words matter, even when they're just a few lines.",
+  "Sayori: You're an important part of this club!",
+  "Yuri: Sometimes the simplest poems carry the deepest meaning.",
+  "Natsuki: A little creativity can make an ordinary day better!",
+  "Monika: Keep learning, keep creating, and keep being yourself.",
+  "Sayori: Sending you a pocket-sized bit of sunshine today!",
+  "Yuri: Let your imagination wander somewhere wonderful.",
+  "Natsuki: Go make something you're proud of today!"
+];
+
+function showDailyMessage() {
+  const now = new Date();
+
+  // Calculate the current calendar day.
+  const dayNumber = Math.floor(
+    new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
+    / 86400000
+  );
+
+  // Pick one message for this date.
+  const index = dayNumber % dailyMessages.length;
+
+  document.getElementById("dailyMessage").textContent =
+    dailyMessages[index];
+
+  document.getElementById("messageDate").textContent =
+    "Club message for " + now.toLocaleDateString();
+}
+
+function surprise() {
+  const messages = [
+    "Monika says: You're doing great!",
+    "Sayori says: Don't forget to smile!",
+    "Yuri says: Have you read anything interesting lately?",
+    "Natsuki says: Hmph! You better appreciate my poems!"
+  ];
+
+  document.getElementById("surpriseText").textContent =
+    messages[Math.floor(Math.random() * messages.length)];
+}
+
+const dialogue = {
+  Monika: [
+    "I'm Monika! It's wonderful to meet you.",
+    "Writing poetry can be a beautiful way to express yourself.",
+    "Remember, you're always welcome here."
+  ],
+  Sayori: [
+    "Ehehe! I'm happy you're here!",
+    "Let's make today a wonderful day!",
+    "The Literature Club is better with you!"
+  ],
+  Yuri: [
+    "I hope you find something wonderful to read.",
+    "There's something special about a good book.",
+    "Would you like to discuss literature sometime?"
+  ],
+  Natsuki: [
+    "What? You're here to read my poems?",
+    "Don't judge a book by its cover!",
+    "Manga counts as literature too!"
+  ]
+};
+
+function talk(character) {
+  const lines = dialogue[character];
+  const random = Math.floor(Math.random() * lines.length);
+
+  document.getElementById("dialogue").textContent =
+    character + ": " + lines[random];
+}
+
+function setFavorite(name) {
+  localStorage.setItem("favoriteCharacter", name);
+  showFavorite();
+}
+
+function showFavorite() {
+  const favorite = localStorage.getItem("favoriteCharacter");
+
+  document.getElementById("favoriteDisplay").textContent =
+    favorite ? "Your favorite character is " + favorite + "!" :
+    "You haven't picked a favorite yet!";
+}
+
+function savePoem() {
+  const title = document.getElementById("poemTitle").value.trim();
+  const content = document.getElementById("poemText").value.trim();
+
+  if (!title || !content) {
+    alert("Please give your poem a title and write something first!");
+    return;
+  }
+
+  const poems = JSON.parse(localStorage.getItem("poems") || "[]");
+  poems.push({title: title, content: content});
+
+  localStorage.setItem("poems", JSON.stringify(poems));
+
+  document.getElementById("poemTitle").value = "";
+  document.getElementById("poemText").value = "";
+
+  displayPoems();
+}
+
+function displayPoems() {
+  const poems = JSON.parse(localStorage.getItem("poems") || "[]");
+  const list = document.getElementById("poemList");
+
+  list.innerHTML = "";
+
+  poems.forEach((poem, index) => {
+    const card = document.createElement("div");
+    card.className = "poem";
+
+    const title = document.createElement("h4");
+    title.textContent = poem.title;
+
+    const content = document.createElement("p");
+    content.textContent = poem.content;
+
+    const remove = document.createElement("button");
+    remove.textContent = "Delete Poem";
+    remove.onclick = () => deletePoem(index);
+
+    card.append(title, content, remove);
+    list.appendChild(card);
+  });
+}
+
+function deletePoem(index) {
+  const poems = JSON.parse(localStorage.getItem("poems") || "[]");
+  poems.splice(index, 1);
+
+  localStorage.setItem("poems", JSON.stringify(poems));
+  displayPoems();
+}
+
+function clearPoem() {
+  document.getElementById("poemTitle").value = "";
+  document.getElementById("poemText").value = "";
+}
+
+function setTheme(theme) {
+  document.body.className = theme;
+  localStorage.setItem("theme", theme);
+}
+
+function revealSecret() {
+  document.getElementById("secret").classList.toggle("hidden");
+}
+
+document.getElementById("musicFile").addEventListener("change", function() {
+  const file = this.files[0];
+
+  if (file) {
+    document.getElementById("audioPlayer").src =
+      URL.createObjectURL(file);
+  }
+});
+
+window.onload = function() {
+  setTheme(localStorage.getItem("theme") || "");
+  showFavorite();
+  displayPoems();
+  showDailyMessage();
+};
+</script>
+
+</body>
+</html>
